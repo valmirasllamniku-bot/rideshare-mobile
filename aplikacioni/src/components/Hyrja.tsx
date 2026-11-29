@@ -20,6 +20,7 @@ export default function Hyrja({ brenda }: { brenda: boolean }) {
     return (
       <div className="auth-signed-in">
         <p className="auth-signed-copy"><span className="auth-check" aria-hidden="true">✓</span> Je kyçur në llogarinë tënde.</p>
+        <p className="auth-role-note">Për prezantim me të dy rolet, përdor llogari të ndryshme për administratorin dhe klientin. Roli caktohet te profili dhe nuk ndryshohet nga ky ekran.</p>
         <button className="auth-signout" type="button" onClick={() => signOut({ callbackUrl: "/panel" })}>
           Dil nga llogaria
         </button>
@@ -35,7 +36,7 @@ export default function Hyrja({ brenda }: { brenda: boolean }) {
         <p>Mund të përdorësh Google ose GitHub. Paneli hapet sipas rolit të caktuar për llogarinë tënde.</p>
       </div>
       <div className="auth-options">
-        <button className="auth-button auth-google" type="button" disabled={!ofruesit?.google} onClick={() => signIn("google", { callbackUrl: "/panel" })}>
+        <button className="auth-button auth-google" type="button" disabled={!ofruesit?.google} onClick={() => signIn("google", { callbackUrl: "/panel" }, { prompt: "select_account" })}>
           <span className="provider-mark provider-google" aria-hidden="true">G</span>
           <span className="auth-button-copy"><strong>Vazhdo me Google</strong><small>Hyr me llogarinë tënde Google</small></span>
           <span className="auth-arrow" aria-hidden="true">→</span>
@@ -55,7 +56,7 @@ export default function Hyrja({ brenda }: { brenda: boolean }) {
               : "GitHub aktivizohet pasi të shtohen kredencialet OAuth në server."}
         </p>
       )}
-      <p className="auth-role-note">Google dhe GitHub janë mënyrat e hyrjes. Aplikacioni hap panelin sipas rolit të caktuar për llogarinë: klient ose administrator.</p>
+      <p className="auth-role-note">Për prezantimin, kyçu si administrator në laptop me llogarinë e autorizuar GitHub dhe si klient në telefon me Google. Nëse të hapet profili i vjetër, dil nga llogaria dhe zgjidhe llogarinë tjetër. Paneli merr rolin nga profili yt.</p>
     </section>
   );
 }

@@ -69,7 +69,7 @@ export default function VendetLive({
 
   return (
     <div aria-live="polite">
-      <p>Vende të lira: <strong>{vende}</strong></p>
+      <p>Ekipe të disponueshme: <strong>{vende}</strong></p>
       <p className={"live-status" + (online ? "" : " live-offline")}>
         {!online
           ? "Po rilidhemi · po shfaqet numri i fundit i lexuar."

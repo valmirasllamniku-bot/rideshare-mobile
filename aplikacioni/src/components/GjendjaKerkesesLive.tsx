@@ -89,7 +89,7 @@ export default function GjendjaKerkesesLive({
       ? "U pranua"
       : gjendja.status === "refuzuar"
         ? gjendja.vende < 1
-          ? "U refuzua – nuk ka vende të lira"
+          ? "U refuzua – nuk ka ekipe të disponueshme"
           : "U refuzua"
         : gjendja.status === "perfunduar"
           ? "Përfunduar"
@@ -101,7 +101,7 @@ export default function GjendjaKerkesesLive({
         Statusi i kërkesës: <strong>{statusi}</strong>
       </p>
       <p>
-        Vende të lira: <strong>{gjendja.vende}</strong>
+        Ekipe të disponueshme: <strong>{gjendja.vende}</strong>
       </p>
       <p className={"live-status" + (online ? "" : " live-offline")}>
         {!online

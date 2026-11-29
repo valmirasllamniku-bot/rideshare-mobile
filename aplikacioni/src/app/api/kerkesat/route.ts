@@ -167,7 +167,7 @@ export async function POST(request: Request) {
 
     if (rezultati.length === 0) {
       return NextResponse.json(
-        { error: "Kërkesa nuk u pranua. Mund të mos ketë vende të lira ose të jetë trajtuar më parë." },
+        { error: "Kërkesa nuk u pranua. Mund të mos ketë ekipe të disponueshme ose të jetë trajtuar më parë." },
         { status: 409 }
       );
     }

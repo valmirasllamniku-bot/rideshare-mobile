@@ -164,7 +164,7 @@ export default function KerkesatAdmin() {
               </p>
 
               <p>
-                <strong>Vende të lira:</strong> {kerkesa.vende}
+                <strong>Ekipe të disponueshme:</strong> {kerkesa.vende}
               </p>
 
               <p>
@@ -184,7 +184,7 @@ export default function KerkesatAdmin() {
                       {dukePranuar === kerkesa.id ? "Duke përditësuar..." : "Prano kërkesën"}
                     </button>
                   ) : (
-                    <p role="status">Nuk ka vende të lira për këtë projekt.</p>
+                    <p role="status">Nuk ka ekipe të disponueshme për këtë projekt.</p>
                   )}
                   <button
                     onClick={() => veproKerkesen(kerkesa.id, "refuzo")}
@@ -195,7 +195,7 @@ export default function KerkesatAdmin() {
                       ? "Duke përditësuar..."
                       : kerkesa.vende > 0
                         ? "Refuzo kërkesën"
-                        : "Refuzo (nuk ka vende të lira)"}
+                        : "Refuzo (nuk ka ekipe të disponueshme)"}
                   </button>
                 </div>
               )}

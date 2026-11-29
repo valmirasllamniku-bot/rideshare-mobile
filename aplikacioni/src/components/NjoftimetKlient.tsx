@@ -301,7 +301,7 @@ export default function NjoftimetKlient() {
           <h3>Kërkesa #{detaje.kerkesa_id} · {detaje.projekti}</h3>
           <p>Statusi: <strong>{detaje.status === "ne_shqyrtim" ? "U pranua" : detaje.status === "refuzuar" ? "U refuzua" : detaje.status}</strong></p>
           <p>{detaje.mesazhi}</p>
-          <p>Vende të lira: {detaje.vende}</p>
+          <p>Ekipe të disponueshme: {detaje.vende}</p>
           <button onClick={() => setDetaje(null)}>Kthehu te njoftimet</button>
         </article>
       )}

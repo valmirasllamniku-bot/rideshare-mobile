@@ -24,6 +24,30 @@ export default function Home() {
     let aktiv = true;
     let kaCache = false;
 
+    async function rifreskoProjektet() {
+      if (!navigator.onLine) {
+        if (!kaCache && aktiv) setGabim(true);
+        if (aktiv) setLoading(false);
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/projektet", { cache: "no-store" });
+        if (!response.ok) throw new Error("Gabim gjatë marrjes së projekteve");
+        const data: Projekt[] = await response.json();
+        if (!aktiv || !Array.isArray(data)) return;
+
+        setProjektet(data);
+        setGabim(false);
+        kaCache = true;
+        localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+      } catch {
+        if (aktiv && !kaCache) setGabim(true);
+      } finally {
+        if (aktiv) setLoading(false);
+      }
+    }
+
     try {
       const ruajtura = localStorage.getItem(CACHE_KEY);
 
@@ -44,40 +68,17 @@ export default function Home() {
       localStorage.removeItem(CACHE_KEY);
     }
 
-    if (!navigator.onLine) {
-      queueMicrotask(() => {
-        if (!aktiv) return;
-        if (!kaCache) setGabim(true);
-        setLoading(false);
-      });
-      return () => {
-        aktiv = false;
-      };
-    }
-
-    fetch("/api/projektet")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Gabim gjatë marrjes së projekteve");
-        }
-        return response.json();
-      })
-      .then((data: Projekt[]) => {
-        if (!aktiv || !Array.isArray(data)) return;
-
-        setProjektet(data);
-        setGabim(false);
-        localStorage.setItem(CACHE_KEY, JSON.stringify(data));
-      })
-      .catch(() => {
-        if (aktiv && !kaCache) setGabim(true);
-      })
-      .finally(() => {
-        if (aktiv) setLoading(false);
-      });
+    void rifreskoProjektet();
+    const interval = window.setInterval(() => void rifreskoProjektet(), 10000);
+    const riaktivizo = () => void rifreskoProjektet();
+    window.addEventListener("online", riaktivizo);
+    window.addEventListener("focus", riaktivizo);
 
     return () => {
       aktiv = false;
+      window.clearInterval(interval);
+      window.removeEventListener("online", riaktivizo);
+      window.removeEventListener("focus", riaktivizo);
     };
   }, []);
 
