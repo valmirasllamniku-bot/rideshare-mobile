@@ -2,7 +2,7 @@
 INSERT INTO public.projektet
   (id, emri, lokacioni, cmimi, vende, pershkrimi)
 VALUES
-  (4, 'Ndërtimi i mureve të brendshme dhe të jashtme', 'Prishtinë', 'Nga 8,000 €', 3,
+  (4, 'Punime murature për ndërtimin e mureve të shtëpisë', 'Prishtinë', 'Nga 8,000 €', 3,
    'Punime murature për ndërtimin e mureve të shtëpisë me blloqe ndërtimore.'),
   (5, 'Punime murature për renovim banese', 'Fushë Kosovë', 'Nga 2,500 €', 2,
    'Ndërtim i ndarjeve të reja dhe riparim profesional i mureve ekzistuese.'),
