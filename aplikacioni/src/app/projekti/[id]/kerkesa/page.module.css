@@ -1,0 +1,85 @@
+.shell {
+  width: min(100% - 32px, 680px);
+  margin: 40px auto 64px;
+  padding: clamp(22px, 5vw, 44px);
+  border: 1px solid #eee7dd;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 55px rgb(37 32 25 / 8%);
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 34px;
+  color: #6f6258;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.backLink:hover { color: #d96518; }
+
+.heading > span {
+  color: #d96518;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.heading h1 {
+  margin: 10px 0;
+  color: #22201e;
+  font-size: clamp(32px, 6vw, 46px);
+  letter-spacing: -1.5px;
+}
+
+.heading p { margin: 0; color: #77716b; line-height: 1.7; }
+
+.projectTag {
+  display: inline-flex;
+  margin: 24px 0 28px;
+  padding: 9px 13px;
+  border-radius: 999px;
+  background: #fff4e9;
+  color: #a34a12;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form { display: grid; gap: 10px; }
+.form label { margin-top: 7px; color: #302d29; font-size: 14px; font-weight: 700; }
+.form input, .form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #ded8cf;
+  border-radius: 10px;
+  background: #fff;
+  color: #24211e;
+  font: inherit;
+  outline: none;
+  transition: border-color .18s, box-shadow .18s;
+}
+.form textarea { min-height: 130px; resize: vertical; }
+.form input:focus, .form textarea:focus {
+  border-color: #e77827;
+  box-shadow: 0 0 0 3px rgb(231 120 39 / 15%);
+}
+.form button, .secondaryButton {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+}
+.form button { margin-top: 12px; background: #e77827; color: #fff; }
+.form button:hover { background: #c95f12; }
+.form button:disabled { cursor: wait; opacity: .65; }
+.secondaryButton { margin-top: 16px; background: #f4f1ed; color: #51483f; }
+.message { margin: 18px 0 0; padding: 14px 16px; border-radius: 10px; background: #eef8f0; color: #23683a; line-height: 1.5; }
+
+@media (max-width: 520px) {
+  .shell { margin: 18px auto 36px; border-radius: 16px; }
+  .backLink { margin-bottom: 25px; }
+}

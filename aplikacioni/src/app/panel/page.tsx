@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AdminKerkesat from "./AdminKerkesat";
 import Hyrja from "@/components/Hyrja";
 import {
   profiliIm,
@@ -46,37 +47,40 @@ export default async function Paneli({
 
   return (
     <main className="app-shell">
-      <h1>Paneli i klientit – Ndërtimtari</h1>
+      <Link className="app-back-link" href="/">← Faqja kryesore</Link>
+      <h1>
+        {profili?.roli === "admin"
+          ? "Paneli i administratorit – Ndërtimtari"
+          : "Paneli i klientit – Ndërtimtari"}
+      </h1>
 
       {m && mesazhet[m] && (
-        <p role="status">{mesazhet[m]}</p>
+        <p className="app-notice" role="status">{mesazhet[m]}</p>
       )}
 
       {gabimDatabaze && (
-        <p role="alert">
+        <p className="app-notice app-notice-error" role="alert">
           Ka ndodhur një gabim. Kontrollo konfigurimin dhe terminalin.
         </p>
       )}
 
       {!gabimDatabaze && profili && (
         <>
-          <p>
+          <p className="app-welcome">
             Përshëndetje, {profili.emri}. Roli yt:{" "}
             <strong>{profili.roli}</strong>.
           </p>
 
-          <p>
-            ID e llogarisë GitHub: <code>{profili.id}</code>
+          <p className="app-account-id">
+            ID e llogarisë: <code>{profili.id}</code>
           </p>
 
           {profili.roli === "klient" && !kerkesa && (
-            <section>
+            <section className="app-card">
               <h2>Kërko ofertë për një projekt</h2>
 
-              <form action={krijoKerkeseAction}>
+              <form className="app-form" action={krijoKerkeseAction}>
                 <label htmlFor="projektId">Zgjidh projektin</label>
-                <br />
-
                 <select
                   id="projektId"
                   name="projektId"
@@ -88,12 +92,7 @@ export default async function Paneli({
                   <option value="3">Projekti 3 – Renovim banese</option>
                 </select>
 
-                <br />
-                <br />
-
                 <label htmlFor="mesazhi">Përshkrimi i kërkesës</label>
-                <br />
-
                 <textarea
                   id="mesazhi"
                   name="mesazhi"
@@ -104,15 +103,13 @@ export default async function Paneli({
                   placeholder="Shkruaj çfarë pune ndërtimore të nevojitet."
                 />
 
-                <br />
-
                 <button type="submit">Dërgo kërkesën</button>
               </form>
             </section>
           )}
 
           {profili.roli === "klient" && kerkesa && (
-            <section>
+            <section className="app-card">
               <h2>Kërkesa jote për ofertë</h2>
 
               <p>
@@ -127,7 +124,7 @@ export default async function Paneli({
                 Statusi: <strong>{kerkesa.status}</strong>
               </p>
 
-              <form action={ruajKerkeseAction}>
+              <form className="app-form" action={ruajKerkeseAction}>
                 <input
                   type="hidden"
                   name="id"
@@ -135,8 +132,6 @@ export default async function Paneli({
                 />
 
                 <label htmlFor="mesazhi">Ndrysho përshkrimin</label>
-                <br />
-
                 <textarea
                   id="mesazhi"
                   name="mesazhi"
@@ -147,29 +142,27 @@ export default async function Paneli({
                   defaultValue={kerkesa.mesazhi}
                 />
 
-                <br />
-
                 <button type="submit">Ruaj ndryshimet</button>
               </form>
             </section>
           )}
 
           {profili.roli === "admin" && (
-            <p>
-              Je i identifikuar si administrator. Formulari i klientit nuk
-              shfaqet për këtë rol.
-            </p>
+            <>
+              <p>Je i identifikuar si administrator.</p>
+              <AdminKerkesat />
+            </>
           )}
         </>
       )}
 
       {!profili && !gabimDatabaze && (
-        <p>Hyr me GitHub për të dërguar ose ndryshuar kërkesën tënde.</p>
+        <p className="app-notice">Hyr për të dërguar ose ndryshuar kërkesën tënde.</p>
       )}
 
       <Hyrja brenda={Boolean(profili)} />
 
-      <p>
+      <p className="app-footer-link">
         <Link href="/">Kthehu te projektet</Link>
       </p>
     </main>

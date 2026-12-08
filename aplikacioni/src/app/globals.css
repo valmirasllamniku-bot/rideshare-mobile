@@ -36,4 +36,68 @@ a {
   text-decoration: none;
 }
 
+button, input, textarea, select { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgb(237 123 37 / 38%);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  width: min(100% - 32px, 920px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px) 0 48px;
+  color: #252321;
+}
+.app-shell > h1 { margin: 18px 0 24px; font-size: clamp(30px, 5vw, 44px); letter-spacing: -1.4px; }
+.app-shell > p { margin: 12px 0; line-height: 1.65; color: #625d57; }
+.app-back-link, .app-footer-link a { color: #aa4c12; font-weight: 700; }
+.app-welcome { font-size: 17px; }
+.app-account-id code { overflow-wrap: anywhere; padding: 3px 7px; border-radius: 6px; background: #f3f0ec; }
+.app-card {
+  margin: 26px 0;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid #eee7dd;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 38px rgb(37 32 25 / 6%);
+}
+.app-card h2 { margin: 0 0 20px; font-size: clamp(22px, 4vw, 29px); letter-spacing: -.5px; }
+.app-card p { margin: 10px 0; color: #625d57; line-height: 1.6; }
+.app-form { display: grid; gap: 10px; }
+.app-form label { margin-top: 7px; font-size: 14px; font-weight: 700; }
+.app-form select, .app-form textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #ded8cf;
+  border-radius: 10px; background: #fff; color: #252321;
+}
+.app-form textarea { min-height: 120px; resize: vertical; }
+.app-form button, .app-shell > button {
+  width: fit-content; min-height: 46px; margin-top: 8px; padding: 0 20px;
+  border: 0; border-radius: 10px; background: #e77827; color: #fff;
+  cursor: pointer; font-weight: 750;
+}
+.app-form button:hover, .app-shell > button:hover { background: #c95f12; }
+.app-notice { margin: 18px 0; padding: 15px 18px; border-radius: 10px; background: #fff4e9; color: #85400f !important; }
+.app-notice-error { background: #fff0ef; color: #a12d27 !important; }
+.app-shell > :last-child { margin-top: 28px; }
+.admin-requests { margin: 26px 0; padding: clamp(20px, 4vw, 32px); border: 1px solid #eee7dd; border-radius: 18px; background: #fff; box-shadow: 0 12px 38px rgb(37 32 25 / 6%); }
+.admin-requests h2 { margin: 0 0 8px; font-size: clamp(22px, 4vw, 29px); }
+.admin-requests > p { color: #625d57; line-height: 1.6; }
+.admin-request { margin-top: 16px; padding: 18px; border: 1px solid #eee7dd; border-radius: 12px; background: #fdfcfb; }
+.admin-request h3 { margin-bottom: 10px; color: #292521; }
+.admin-request p { margin: 8px 0; color: #625d57; line-height: 1.6; overflow-wrap: anywhere; }
+.admin-request a { color: #aa4c12; font-weight: 650; }
+.admin-request label { display: block; margin: 14px 0 6px; font-size: 14px; font-weight: 700; }
+.admin-request select {
+  width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #ded8cf;
+  border-radius: 10px; background: #fff; color: #252321;
+}
+.admin-request select:disabled { opacity: .65; cursor: wait; }
+.admin-request hr { margin-top: 16px; border: 0; border-top: 1px solid #eee7dd; }
+
+@media (max-width: 560px) {
+  .app-shell { width: min(100% - 24px, 920px); padding-top: 25px; }
+  .app-form button, .app-shell > button { width: 100%; }
+}
+
 
