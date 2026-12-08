@@ -72,11 +72,28 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
-    const id = Number(body.id);
-    const veprimi = body.veprimi ?? "prano";
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json(
+        { error: "Kërkesa duhet të përmbajë JSON të vlefshëm." },
+        { status: 400 }
+      );
+    }
 
-    if (!Number.isSafeInteger(id) || id < 1) {
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json(
+        { error: "Të dhënat e kërkesës nuk janë valide." },
+        { status: 400 }
+      );
+    }
+
+    const payload = body as Record<string, unknown>;
+    const id = payload.id;
+    const veprimi = payload.veprimi;
+
+    if (typeof id !== "number" || !Number.isSafeInteger(id) || id < 1) {
       return NextResponse.json(
         { error: "ID e kërkesës nuk është valide." },
         { status: 400 }
@@ -129,6 +146,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, kerkesa: refuzimi[0] });
     }
 
+    // Një komandë SQL i mban kapacitetin, statusin dhe njoftimin në të
+    // njëjtën transaksion. FOR UPDATE serializon përsëritjen e të njëjtës
+    // kërkesë; WHERE p.vende > 0 e serializon garën për ekipin e fundit.
     const rezultati = await sql`
       WITH target AS (
         SELECT id, projekt_id, github_id
