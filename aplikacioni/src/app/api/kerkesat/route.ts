@@ -48,7 +48,7 @@ export async function GET() {
         ...kerkesa,
         projekti: emriFormalProjektit(String(kerkesa.projekti), Number(kerkesa.projekt_id)),
       })),
-      headers: { "Cache-Control": "no-store" },
+      { headers: { "Cache-Control": "no-store" } },
     });
   } catch (error) {
     console.error("Gabim gjatë marrjes së kërkesave:", error);
