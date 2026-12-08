@@ -49,7 +49,7 @@ export async function GET() {
         projekti: emriFormalProjektit(String(kerkesa.projekti), Number(kerkesa.projekt_id)),
       })),
       { headers: { "Cache-Control": "no-store" } },
-    });
+    );
   } catch (error) {
     console.error("Gabim gjatë marrjes së kërkesave:", error);
     return NextResponse.json(
