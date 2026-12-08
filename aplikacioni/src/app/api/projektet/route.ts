@@ -1,5 +1,6 @@
 import { getSql } from "../../../lib/db";
 import { NextResponse } from "next/server";
+import { standardizoProjektin, type Projekt } from "../../../lib/udhetimet";
 
 
 
@@ -24,7 +25,7 @@ export async function GET(request: Request) {
         return NextResponse.json({ error: "Projekti nuk u gjet." }, { status: 404 });
       }
 
-      return NextResponse.json(projektet[0], {
+      return NextResponse.json(standardizoProjektin(projektet[0] as Projekt), {
         headers: { "Cache-Control": "no-store" },
       });
     }
@@ -35,7 +36,7 @@ export async function GET(request: Request) {
       ORDER BY id
     `;
 
-    return NextResponse.json(projektet, {
+    return NextResponse.json(projektet.map((projekti) => standardizoProjektin(projekti as Projekt)), {
       headers: { "Cache-Control": "no-store" },
     });
   } catch (error) {

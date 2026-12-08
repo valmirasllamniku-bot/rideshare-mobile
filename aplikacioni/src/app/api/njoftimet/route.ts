@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { profiliIm } from "@/lib/lejet";
 import { getSql } from "@/lib/db";
+import { emriFormalProjektit } from "@/lib/udhetimet";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +32,13 @@ export async function GET() {
       LIMIT 50
     `;
 
-    return NextResponse.json(njoftimet, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json(
+      njoftimet.map((njoftimi) => ({
+        ...njoftimi,
+        projekti: emriFormalProjektit(String(njoftimi.projekti), Number(njoftimi.projekt_id)),
+      })),
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (error) {
     console.error("Gabim gjatë leximit të njoftimeve:", error);
     return NextResponse.json({ error: "Njoftimet nuk mund të lexohen." }, { status: 500, headers: { "Cache-Control": "no-store" } });
