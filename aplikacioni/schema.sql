@@ -17,7 +17,7 @@ VALUES
    'Projekt për ndërtimin e një objekti afarist.'),
   (3, 'Renovim banese', 'Prishtinë', 'Nga 10,000 €', 0,
    'Projekt për renovimin e një banese ekzistuese.'),
-  (4, 'Ndërtimi i mureve të brendshme dhe të jashtme', 'Prishtinë', 'Nga 8,000 €', 3,
+  (4, 'Punime murature për ndërtimin e mureve të shtëpisë', 'Prishtinë', 'Nga 8,000 €', 3,
    'Punime murature për ndërtimin e mureve të shtëpisë me blloqe ndërtimore.'),
   (5, 'Punime murature për renovim banese', 'Fushë Kosovë', 'Nga 2,500 €', 2,
    'Ndërtim i ndarjeve të reja dhe riparim profesional i mureve ekzistuese.'),
