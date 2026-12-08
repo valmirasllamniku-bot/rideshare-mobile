@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { profiliIm } from "@/lib/lejet";
 import { getSql } from "@/lib/db";
 import { dergoNjoftimPush } from "@/lib/push";
+import { emriFormalProjektit } from "@/lib/udhetimet";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -42,7 +43,11 @@ export async function GET() {
       ORDER BY k.krijuar_me DESC
     `;
 
-    return NextResponse.json(kerkesat, {
+    return NextResponse.json(
+      kerkesat.map((kerkesa) => ({
+        ...kerkesa,
+        projekti: emriFormalProjektit(String(kerkesa.projekti), Number(kerkesa.projekt_id)),
+      })),
       headers: { "Cache-Control": "no-store" },
     });
   } catch (error) {

@@ -13,7 +13,7 @@ type Projekt = {
   pershkrimi: string;
 };
 
-const CACHE_KEY = "ndertimtari-projektet";
+const CACHE_KEY = "ndertimtari-projektet-v2";
 
 export default function Home() {
   const [projektet, setProjektet] = useState<Projekt[]>([]);

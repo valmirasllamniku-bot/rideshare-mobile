@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { profiliIm } from "@/lib/lejet";
 import { getSql } from "@/lib/db";
+import { emriFormalProjektit } from "@/lib/udhetimet";
 
 export const dynamic = "force-dynamic";
 
@@ -59,7 +60,13 @@ export async function POST(
     }
 
     return NextResponse.json(
-      { njoftimi: { id: rows[0].njoftim_id, lexuar_me: rows[0].lexuar_me }, kerkesa: rows[0] },
+      {
+        njoftimi: { id: rows[0].njoftim_id, lexuar_me: rows[0].lexuar_me },
+        kerkesa: {
+          ...rows[0],
+          projekti: emriFormalProjektit(String(rows[0].projekti), Number(rows[0].projekt_id)),
+        },
+      },
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
