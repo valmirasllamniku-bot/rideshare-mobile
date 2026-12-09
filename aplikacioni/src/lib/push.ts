@@ -1,21 +1,11 @@
 import "server-only";
 import { getSql } from "@/lib/db";
+import { sendNotification, setVapidDetails } from "web-push";
 
 type PushSubscriptionInput = {
   endpoint: string;
   keys: { p256dh: string; auth: string };
 };
-
-type WebPushApi = {
-  setVapidDetails(subject: string, publicKey: string, privateKey: string): void;
-  sendNotification(
-    subscription: PushSubscriptionInput,
-    payload?: string,
-    options?: { TTL?: number; urgency?: "very-low" | "low" | "normal" | "high" }
-  ): Promise<unknown>;
-};
-
-const webpush = require("web-push") as WebPushApi;
 
 export type NjoftimPush = {
   title: string;
@@ -38,7 +28,7 @@ export async function dergoNjoftimPush(
   }
 
   try {
-    webpush.setVapidDetails(subject, publicKey, privateKey);
+    setVapidDetails(subject, publicKey, privateKey);
     const sql = getSql();
     const subscriptions = await sql`
       SELECT endpoint, p256dh, auth
@@ -53,7 +43,7 @@ export async function dergoNjoftimPush(
       };
 
       try {
-        await webpush.sendNotification(
+        await sendNotification(
           subscription,
           JSON.stringify(njoftim),
           { TTL: 60, urgency: "high" }

@@ -46,6 +46,9 @@ export async function GET() {
     return NextResponse.json(
       kerkesat.map((kerkesa) => ({
         ...kerkesa,
+        id: Number(kerkesa.id),
+        projekt_id: Number(kerkesa.projekt_id),
+        vende: Number(kerkesa.vende),
         projekti: emriFormalProjektit(String(kerkesa.projekti), Number(kerkesa.projekt_id)),
       })),
       { headers: { "Cache-Control": "no-store" } },
@@ -95,10 +98,16 @@ export async function POST(request: Request) {
     }
 
     const payload = body as Record<string, unknown>;
-    const id = payload.id;
+    const idRaw = payload.id;
+    const id =
+      typeof idRaw === "number"
+        ? idRaw
+        : typeof idRaw === "string" && /^[1-9]\d*$/.test(idRaw)
+          ? Number(idRaw)
+          : Number.NaN;
     const veprimi = payload.veprimi;
 
-    if (typeof id !== "number" || !Number.isSafeInteger(id) || id < 1) {
+    if (!Number.isSafeInteger(id) || id < 1) {
       return NextResponse.json(
         { error: "ID e kërkesës nuk është valide." },
         { status: 400 }
@@ -192,7 +201,7 @@ export async function POST(request: Request) {
 
     if (rezultati.length === 0) {
       return NextResponse.json(
-        { error: "Kërkesa nuk u pranua. Mund të mos ketë ekipe të disponueshme ose të jetë trajtuar më parë." },
+        { error: "Kërkesa nuk u pranua. Mund të mos ketë vende të lira ose të jetë trajtuar më parë." },
         { status: 409 }
       );
     }

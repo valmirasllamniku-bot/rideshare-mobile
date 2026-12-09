@@ -123,7 +123,7 @@ export default function NjoftimetKlient() {
         throw new Error(config.error ?? "Vercel nuk i ka ende çelësat e njoftimeve.");
       }
 
-      const registration = await navigator.serviceWorker.register("/sw.js");
+      await navigator.serviceWorker.register("/sw.js");
       const activeRegistration = await navigator.serviceWorker.ready;
       const subscription = await activeRegistration.pushManager.getSubscription() ??
         await activeRegistration.pushManager.subscribe({
@@ -301,7 +301,7 @@ export default function NjoftimetKlient() {
           <h3>Kërkesa #{detaje.kerkesa_id} · {detaje.projekti}</h3>
           <p>Statusi: <strong>{detaje.status === "ne_shqyrtim" ? "U pranua" : detaje.status === "refuzuar" ? "U refuzua" : detaje.status}</strong></p>
           <p>{detaje.mesazhi}</p>
-          <p>Ekipe të disponueshme: {detaje.vende}</p>
+          <p>Vende të lira: {detaje.vende}</p>
           <button onClick={() => setDetaje(null)}>Kthehu te njoftimet</button>
         </article>
       )}

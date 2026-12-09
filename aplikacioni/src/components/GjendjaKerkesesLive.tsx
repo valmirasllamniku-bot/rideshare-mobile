@@ -17,6 +17,7 @@ export default function GjendjaKerkesesLive({
   const [gjendja, setGjendja] = useState(fillestare);
   const [online, setOnline] = useState(true);
   const [dukeLexuar, setDukeLexuar] = useState(true);
+  const [gabimServeri, setGabimServeri] = useState("");
   const kontrolluesi = useRef<AbortController | null>(null);
   const neFluturim = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -42,17 +43,26 @@ export default function GjendjaKerkesesLive({
           cache: "no-store",
           signal: controller.signal,
         });
-        if (!response.ok) throw new Error("Leximi dështoi.");
+        if (!response.ok) {
+          setOnline(navigator.onLine);
+          setGabimServeri("Serveri nuk e ktheu gjendjen e kërkesës. Po provojmë sërish.");
+          setDukeLexuar(false);
+          return;
+        }
 
         const data: { kerkesa: Gjendja | null } = await response.json();
         if (aktiv && data.kerkesa) setGjendja(data.kerkesa);
         if (aktiv) {
           setOnline(true);
+          setGabimServeri("");
           setDukeLexuar(false);
         }
       } catch {
         if (aktiv && !controller.signal.aborted) {
-          setOnline(false);
+          setOnline(navigator.onLine);
+          setGabimServeri(
+            navigator.onLine ? "Serveri nuk u përgjigj. Po provojmë sërish." : "Nuk ka lidhje interneti."
+          );
           setDukeLexuar(false);
         }
       } finally {
@@ -89,7 +99,7 @@ export default function GjendjaKerkesesLive({
       ? "U pranua"
       : gjendja.status === "refuzuar"
         ? gjendja.vende < 1
-          ? "U refuzua – nuk ka ekipe të disponueshme"
+          ? "U refuzua – nuk ka vende të lira"
           : "U refuzua"
         : gjendja.status === "perfunduar"
           ? "Përfunduar"
@@ -101,11 +111,13 @@ export default function GjendjaKerkesesLive({
         Statusi i kërkesës: <strong>{statusi}</strong>
       </p>
       <p>
-        Ekipe të disponueshme: <strong>{gjendja.vende}</strong>
+        Vende të lira: <strong>{gjendja.vende}</strong>
       </p>
       <p className={"live-status" + (online ? "" : " live-offline")}>
         {!online
           ? "Po rilidhemi · po shfaqen të dhënat e fundit të lexuara."
+          : gabimServeri
+            ? gabimServeri
           : dukeLexuar
             ? "Po lexohet gjendja nga serveri..."
             : "Përditësim automatik çdo 5 sekonda · gjendja u lexua nga serveri."}

@@ -20,7 +20,6 @@ export default function Hyrja({ brenda }: { brenda: boolean }) {
     return (
       <div className="auth-signed-in">
         <p className="auth-signed-copy"><span className="auth-check" aria-hidden="true">✓</span> Je kyçur në llogarinë tënde.</p>
-        <p className="auth-role-note">Për prezantim me të dy rolet, përdor llogari të ndryshme për administratorin dhe klientin. Roli caktohet te profili dhe nuk ndryshohet nga ky ekran.</p>
         <button className="auth-signout" type="button" onClick={() => signOut({ callbackUrl: "/panel" })}>
           Dil nga llogaria
         </button>
@@ -33,7 +32,7 @@ export default function Hyrja({ brenda }: { brenda: boolean }) {
       <div className="auth-intro">
         <span className="auth-eyebrow">HYRJE E SIGURT</span>
         <h2 id="auth-title">Hyr në Ndërtimtari</h2>
-        <p>Mund të përdorësh Google ose GitHub. Paneli hapet sipas rolit të caktuar për llogarinë tënde.</p>
+        <p>Kyçu për të vazhduar.</p>
       </div>
       <div className="auth-options">
         <button className="auth-button auth-google" type="button" disabled={!ofruesit?.google} onClick={() => signIn("google", { callbackUrl: "/panel" }, { prompt: "select_account" })}>
@@ -56,7 +55,6 @@ export default function Hyrja({ brenda }: { brenda: boolean }) {
               : "GitHub aktivizohet pasi të shtohen kredencialet OAuth në server."}
         </p>
       )}
-      <p className="auth-role-note">Për prezantimin, kyçu si administrator në laptop me llogarinë e autorizuar GitHub dhe si klient në telefon me Google. Nëse të hapet profili i vjetër, dil nga llogaria dhe zgjidhe llogarinë tjetër. Paneli merr rolin nga profili yt.</p>
     </section>
   );
 }

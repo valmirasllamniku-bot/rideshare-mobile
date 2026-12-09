@@ -26,23 +26,49 @@ export default function KerkesatAdmin() {
     if (leximAktiv.current) return;
     leximAktiv.current = true;
 
+    if (!navigator.onLine) {
+      setOnline(false);
+      setGabimi("Nuk ka lidhje interneti. Po provohet sërish.");
+      setDukeNgarkuar(false);
+      leximAktiv.current = false;
+      return;
+    }
+
     try {
       const res = await fetch("/api/kerkesat", {
         cache: "no-store",
       });
 
       if (!res.ok) {
-        throw new Error("Kërkesat nuk mund të ngarkohen.");
+        const data = await res.json().catch(() => null);
+        setOnline(navigator.onLine);
+        setGabimi(
+          data?.error ||
+            (res.status === 401 || res.status === 403
+              ? "Llogaria nuk ka rolin e administratorit në databazë."
+              : "Serveri nuk mundi t’i ngarkojë kërkesat.")
+        );
+        return;
       }
 
       const data = await res.json();
+
+      if (!Array.isArray(data)) {
+        setOnline(true);
+        setGabimi("Serveri ktheu të dhëna të pavlefshme për kërkesat.");
+        return;
+      }
 
       setKerkesat(data);
       setOnline(true);
       setGabimi("");
     } catch {
-      setOnline(false);
-      setGabimi("Lidhja u ndërpre. Po i ruajmë të dhënat e fundit.");
+      setOnline(navigator.onLine);
+      setGabimi(
+        navigator.onLine
+          ? "Nuk u lidhëm me serverin. Provo përsëri pas pak."
+          : "Nuk ka lidhje interneti. Po provohet sërish."
+      );
     } finally {
       leximAktiv.current = false;
       setDukeNgarkuar(false);
@@ -102,8 +128,12 @@ export default function KerkesatAdmin() {
 
       await ngarkoKerkesat();
     } catch {
-      setOnline(false);
-      setGabimi("Veprimi nuk u krye. Kontrollo lidhjen.");
+      setOnline(navigator.onLine);
+      setGabimi(
+        navigator.onLine
+          ? "Serveri nuk e përfundoi veprimin. Provo përsëri."
+          : "Veprimi kërkon lidhje interneti."
+      );
     } finally {
       setDukePranuar(null);
     }
@@ -118,7 +148,7 @@ export default function KerkesatAdmin() {
       <h2>Kërkesat e klientëve</h2>
 
       <p>
-        Statusi i lidhjes:{" "}
+        Lidhja e internetit:{" "}
         <strong className={online ? "admin-status-online" : "admin-status-offline"}>
           {online ? "Online" : "Offline"}
         </strong>
@@ -164,7 +194,7 @@ export default function KerkesatAdmin() {
               </p>
 
               <p>
-                <strong>Ekipe të disponueshme:</strong> {kerkesa.vende}
+                <strong>Vende të lira:</strong> {kerkesa.vende}
               </p>
 
               <p>
@@ -184,7 +214,7 @@ export default function KerkesatAdmin() {
                       {dukePranuar === kerkesa.id ? "Duke përditësuar..." : "Prano kërkesën"}
                     </button>
                   ) : (
-                    <p role="status">Nuk ka ekipe të disponueshme për këtë projekt.</p>
+                    <p role="status">Nuk ka vende të lira për këtë projekt.</p>
                   )}
                   <button
                     onClick={() => veproKerkesen(kerkesa.id, "refuzo")}
@@ -195,7 +225,7 @@ export default function KerkesatAdmin() {
                       ? "Duke përditësuar..."
                       : kerkesa.vende > 0
                         ? "Refuzo kërkesën"
-                        : "Refuzo (nuk ka ekipe të disponueshme)"}
+                        : "Refuzo (nuk ka vende të lira)"}
                   </button>
                 </div>
               )}
