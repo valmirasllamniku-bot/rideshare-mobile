@@ -4,7 +4,7 @@ import { useState } from "react";
 
 type Gjendja = "idle" | "loading" | "geocoding" | "success" | "denied" | "timeout" | "unavailable";
 
-export default function Vendtakimi() {
+export default function Vendtakimi({ projektiId }: { projektiId?: string | number }) {
   const [teksti, setTeksti] = useState("");
   const [vendtakimi, setVendtakimi] = useState("");
   const [gabim, setGabim] = useState("");
@@ -21,6 +21,7 @@ export default function Vendtakimi() {
 
     setGabim("");
     setVendtakimi(vlera);
+    window.localStorage.setItem(`ndertimtari-vendtakimi-${projektiId ?? "panel"}`, vlera);
   }
 
   async function kurMerretPozicioni(position: GeolocationPosition) {

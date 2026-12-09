@@ -13,7 +13,8 @@ export async function krijoKerkeseAction(formData: FormData) {
   try {
     rezultati = await krijoKerkesen(
       String(formData.get("projektId") ?? ""),
-      String(formData.get("mesazhi") ?? "")
+      String(formData.get("mesazhi") ?? ""),
+      String(formData.get("vendtakimi") ?? "")
     );
   } catch {
     rezultati = "databaza";
@@ -33,7 +34,8 @@ export async function ruajKerkeseAction(formData: FormData) {
   try {
     rezultati = await ndryshoKerkesen(
       String(formData.get("id") ?? ""),
-      String(formData.get("mesazhi") ?? "")
+      String(formData.get("mesazhi") ?? ""),
+      String(formData.get("vendtakimi") ?? "")
     );
   } catch {
     rezultati = "databaza";

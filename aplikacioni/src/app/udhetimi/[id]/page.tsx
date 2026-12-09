@@ -23,7 +23,7 @@ export default async function UdhetimiDetajet({ params }: { params: Promise<{ id
         <p><strong>Për projektin</strong><br />{projekti.pershkrimi}</p>
         <Link className="project-cta" href={`/projekti/${projekti.id}/kerkesa`}>Kërko ofertë <span aria-hidden="true">→</span></Link>
       </section>
-      <Vendtakimi />
+      <Vendtakimi projektiId={projekti.id} />
     </main>
   );
 }

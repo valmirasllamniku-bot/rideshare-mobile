@@ -7,6 +7,7 @@ type Kerkese = {
   projekt_id: number;
   github_id: string;
   mesazhi: string;
+  vendtakimi: string | null;
   status: string;
   krijuar_me: string;
   vende: number;
@@ -180,6 +181,10 @@ export default function KerkesatAdmin() {
 
               <p>
                 <strong>Mesazhi:</strong> {kerkesa.mesazhi}
+              </p>
+
+              <p>
+                <strong>Vendi i zgjedhur:</strong> {kerkesa.vendtakimi?.trim() || "Nuk është përcaktuar"}
               </p>
 
               <p>

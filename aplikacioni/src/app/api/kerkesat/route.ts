@@ -32,6 +32,7 @@ export async function GET() {
         k.projekt_id,
         k.github_id,
         k.mesazhi,
+        k.vendtakimi,
         k.status,
         k.krijuar_me,
         p.vende,
