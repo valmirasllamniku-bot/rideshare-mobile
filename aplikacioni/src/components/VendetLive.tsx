@@ -12,6 +12,7 @@ export default function VendetLive({
   const [vende, setVende] = useState(fillestare);
   const [online, setOnline] = useState(true);
   const [uLexua, setULexua] = useState(false);
+  const [gabimServeri, setGabimServeri] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const neFluturim = useRef(false);
 
@@ -31,15 +32,25 @@ export default function VendetLive({
         const response = await fetch(`/api/projektet?id=${projektiId}`, {
           cache: "no-store",
         });
-        if (!response.ok) throw new Error("Leximi dështoi.");
+        if (!response.ok) {
+          setOnline(navigator.onLine);
+          setGabimServeri("Serveri nuk e ktheu numrin e vendeve të lira. Po provojmë sërish.");
+          return;
+        }
         const projekti: { vende: number } = await response.json();
         if (aktiv) {
           setVende(projekti.vende);
           setOnline(true);
           setULexua(true);
+          setGabimServeri("");
         }
       } catch {
-        if (aktiv) setOnline(false);
+        if (aktiv) {
+          setOnline(navigator.onLine);
+          setGabimServeri(
+            navigator.onLine ? "Serveri nuk u përgjigj. Po provojmë sërish." : "Nuk ka lidhje interneti."
+          );
+        }
       } finally {
         neFluturim.current = false;
         if (aktiv) timer.current = setTimeout(lexo, 5000);
@@ -69,10 +80,12 @@ export default function VendetLive({
 
   return (
     <div aria-live="polite">
-      <p>Ekipe të disponueshme: <strong>{vende}</strong></p>
+      <p>Vende të lira: <strong>{vende}</strong></p>
       <p className={"live-status" + (online ? "" : " live-offline")}>
         {!online
           ? "Po rilidhemi · po shfaqet numri i fundit i lexuar."
+          : gabimServeri
+            ? gabimServeri
           : uLexua
             ? "Përditësim automatik çdo 5 sekonda · gjendja u lexua nga serveri."
             : "Po lexohet gjendja nga serveri..."}

@@ -73,7 +73,7 @@ export default function KartaUdhetimi({ projekt }: Props) {
       <dl className="project-card-details">
         <div><dt>Lokacioni</dt><dd>{projekt.lokacioni}</dd></div>
         <div><dt>Çmimi</dt><dd>{projekt.cmimi}</dd></div>
-        <div><dt>Ekipe të disponueshme</dt><dd>{projekt.vende}</dd></div>
+        <div><dt>Vende të lira</dt><dd>{projekt.vende}</dd></div>
       </dl>
       <Link className="project-card-link" href={`/projekti/${projekt.id}`}>
         Shiko projektin <span aria-hidden="true">→</span>

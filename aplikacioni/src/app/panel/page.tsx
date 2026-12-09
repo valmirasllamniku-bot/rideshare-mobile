@@ -120,7 +120,7 @@ export default async function Paneli({
       )}
 
       {!profili && !gabimDatabaze && (
-        <p className="app-notice">Hyr me Google ose GitHub. Paneli hapet sipas rolit të lidhur me llogarinë tënde.</p>
+        <p className="app-notice">Kyçu për të vazhduar.</p>
       )}
 
       <Hyrja brenda={Boolean(profili)} />

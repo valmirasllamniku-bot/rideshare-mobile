@@ -61,10 +61,16 @@ export default function FormaKerkese({
           ) : (
             <>
               <label htmlFor="projektId">Zgjidh projektin</label>
-                  <select id="projektId" name="projektId" defaultValue="1" required>
+              <select id="projektId" name="projektId" defaultValue="" required>
+                <option value="" disabled>Zgjidh projektin</option>
                 <option value="1">Projekti 1 – Ndërtim shtëpie</option>
                 <option value="2">Projekti 2 – Objekt afarist</option>
                 <option value="3">Projekti 3 – Renovim banese</option>
+                <option value="4">Projekti 4 – Punime murature për shtëpi</option>
+                <option value="5">Projekti 5 – Muraturë për renovim banese</option>
+                <option value="6">Projekti 6 – Ndërtimi i murit rrethues</option>
+                <option value="7">Projekti 7 – Punime fasade dhe termoizolim</option>
+                <option value="8">Projekti 8 – Suvatimi i mureve</option>
               </select>
             </>
           )}
