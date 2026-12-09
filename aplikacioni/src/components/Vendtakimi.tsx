@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Gjendja = "idle" | "loading" | "success" | "denied" | "timeout" | "unavailable";
+type Gjendja = "idle" | "loading" | "geocoding" | "success" | "denied" | "timeout" | "unavailable";
 
 export default function Vendtakimi() {
   const [teksti, setTeksti] = useState("");
@@ -23,9 +23,33 @@ export default function Vendtakimi() {
     setVendtakimi(vlera);
   }
 
-  function kurMerretPozicioni(position: GeolocationPosition) {
+  async function kurMerretPozicioni(position: GeolocationPosition) {
+    const { latitude, longitude } = position.coords;
     setSaktesia(`${Math.round(position.coords.accuracy)} m`);
-    setGjendja("success");
+    setGjendja("geocoding");
+
+    try {
+      const query = new URLSearchParams({
+        lat: String(latitude),
+        lon: String(longitude),
+      });
+      const response = await fetch(`/api/adresa?${query.toString()}`, {
+        cache: "no-store",
+      });
+      const result: { address?: string; error?: string } = await response.json();
+
+      if (!response.ok || !result.address) {
+        throw new Error(result.error || "Adresa nuk u gjet.");
+      }
+
+      setTeksti(result.address);
+      setGabim("");
+      setGjendja("success");
+    } catch {
+      setTeksti(`${latitude.toFixed(5)}, ${longitude.toFixed(5)}`);
+      setGabim("Adresa nuk u gjet; vendtakimi u plotësua me koordinata.");
+      setGjendja("success");
+    }
   }
 
   function kurDeshtonLeximi(error: GeolocationPositionError) {
@@ -65,8 +89,10 @@ export default function Vendtakimi() {
 
   if (gjendja === "loading") {
     mesazhi = "Po kërkojmë vendndodhjen...";
+  } else if (gjendja === "geocoding") {
+    mesazhi = "GPS-i u mor. Po kërkojmë adresën...";
   } else if (gjendja === "success") {
-    mesazhi = "Pozicioni u mor.";
+    mesazhi = "Adresa u plotësua. Konfirmoje vendtakimin.";
   } else if (gjendja === "denied") {
     mesazhi = "Leja u refuzua. Shkruaj vendtakimin vetë.";
   } else if (gjendja === "timeout") {
@@ -84,7 +110,7 @@ export default function Vendtakimi() {
           <h2>Vendtakimi</h2>
         </div>
       </div>
-      <p className="meeting-description">Shëno adresën ku dëshiron të takohemi ose përdor GPS për të marrë vendndodhjen tënde.</p>
+      <p className="meeting-description">Shëno adresën ku dëshiron të takohemi ose përdor GPS për ta plotësuar automatikisht. Koordinatat dërgohen te OpenStreetMap për gjetjen e adresës.</p>
       <label className="meeting-label" htmlFor="meeting-input">Adresa e vendtakimit</label>
       <input className="meeting-input" id="meeting-input" data-testid="meeting-input" type="text" value={teksti} onChange={(e) => setTeksti(e.target.value)} placeholder="P.sh. Prishtinë, lagjja Dardania" />
       <button className="meeting-primary" type="button" data-testid="confirm-meeting" onClick={konfirmoVendtakimin}>Konfirmo vendtakimin →</button>
@@ -93,11 +119,12 @@ export default function Vendtakimi() {
         <span className="meeting-confirmed-label">VENDTAKIMI I KONFIRMUAR</span>
         <p><strong data-testid="confirmed-meeting">{vendtakimi || "Ende nuk është konfirmuar"}</strong></p>
       </div>
-      <button className="meeting-secondary" type="button" data-testid="locate-me" onClick={kerkoVendndodhjen} disabled={gjendja === "loading"}>
-        {gjendja === "loading" ? "Duke kërkuar vendndodhjen..." : "◎ Përdor vendndodhjen time"}
+      <button className="meeting-secondary" type="button" data-testid="locate-me" onClick={kerkoVendndodhjen} disabled={gjendja === "loading" || gjendja === "geocoding"}>
+        {gjendja === "loading" || gjendja === "geocoding" ? "Duke kërkuar adresën..." : "◎ Përdor vendndodhjen time"}
       </button>
       <p className="meeting-status" data-testid="location-status" data-state={gjendja} role="status">{mesazhi}</p>
       <p className="meeting-accuracy">Saktësia GPS: <strong data-testid="location-accuracy">{saktesia || "—"}</strong></p>
+      <p className="meeting-attribution">Adresa ofrohet nga <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>.</p>
     </section>
   );
 }
