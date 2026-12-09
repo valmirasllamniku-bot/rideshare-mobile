@@ -104,7 +104,7 @@ export default async function Paneli({
 
               <FormaKerkese
                 action={ruajKerkeseAction}
-                kerkesa={{ id: kerkesa.id, mesazhi: kerkesa.mesazhi }}
+                kerkesa={{ id: kerkesa.id, mesazhi: kerkesa.mesazhi, vendtakimi: kerkesa.vendtakimi }}
               />
               {(kerkesa.status === "ne_shqyrtim" || kerkesa.status === "perfunduar" || kerkesa.status === "refuzuar") && (
                 <section className="app-card app-card-nested">

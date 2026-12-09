@@ -8,12 +8,15 @@ export default function FormaKerkese({
   action,
   kerkesa,
   projektId,
+  vendtakimiKey,
 }: {
   action: Veprimi;
-  kerkesa?: { id: number; mesazhi: string };
+  kerkesa?: { id: number; mesazhi: string; vendtakimi?: string };
   projektId?: string;
+  vendtakimiKey?: string;
 }) {
   const [online, setOnline] = useState(true);
+  const [vendtakimi, setVendtakimi] = useState(kerkesa?.vendtakimi ?? "");
 
   useEffect(() => {
     function kontrollo() {
@@ -27,6 +30,15 @@ export default function FormaKerkese({
       window.removeEventListener("offline", kontrollo);
     };
   }, []);
+
+  useEffect(() => {
+    if (kerkesa) return;
+    const key = vendtakimiKey ?? (projektId ? `ndertimtari-vendtakimi-${projektId}` : "ndertimtari-vendtakimi-panel");
+    const timer = window.setTimeout(() => {
+      setVendtakimi(window.localStorage.getItem(key) ?? "");
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [kerkesa, projektId, vendtakimiKey]);
 
   return (
     <form
@@ -42,6 +54,8 @@ export default function FormaKerkese({
       {kerkesa ? (
         <>
           <input type="hidden" name="id" value={kerkesa.id} />
+          <label htmlFor="vendtakimi">Adresa e vendtakimit</label>
+          <input id="vendtakimi" name="vendtakimi" maxLength={500} value={vendtakimi} onChange={(event) => setVendtakimi(event.target.value)} placeholder="P.sh. Prishtinë, lagjja Dardania" />
           <label htmlFor="mesazhi">Ndrysho përshkrimin</label>
           <textarea
             id="mesazhi"
@@ -56,6 +70,8 @@ export default function FormaKerkese({
         </>
       ) : (
         <>
+          <label htmlFor="vendtakimi">Adresa e vendtakimit</label>
+          <input id="vendtakimi" name="vendtakimi" maxLength={500} value={vendtakimi} onChange={(event) => setVendtakimi(event.target.value)} placeholder="P.sh. Prishtinë, lagjja Dardania" />
           {projektId ? (
             <input type="hidden" name="projektId" value={projektId} />
           ) : (

@@ -28,6 +28,7 @@ export async function GET() {
         k.id,
         k.projekt_id,
         k.status,
+        k.vendtakimi,
         p.vende
       FROM public.kerkesa_oferta k
       JOIN public.projektet p ON p.id = k.projekt_id

@@ -13,6 +13,7 @@ export type Kerkesa = {
   id: number;
   projekt_id: number;
   mesazhi: string;
+  vendtakimi: string;
   status: string;
   krijuar_me: string;
   vende: number;
@@ -59,7 +60,7 @@ export async function kerkesaIme(): Promise<Kerkesa | null> {
   const sql = getSql();
 
   const rows = await sql`
-    SELECT k.id, k.projekt_id, k.mesazhi, k.status, k.krijuar_me, p.vende
+    SELECT k.id, k.projekt_id, k.mesazhi, k.vendtakimi, k.status, k.krijuar_me, p.vende
     FROM kerkesa_oferta k
     JOIN projektet p ON p.id = k.projekt_id
     WHERE k.github_id = ${p.id}
@@ -72,7 +73,8 @@ export async function kerkesaIme(): Promise<Kerkesa | null> {
 
 export async function krijoKerkesen(
   projektId: string,
-  mesazhi: string
+  mesazhi: string,
+  vendtakimi: string
 ): Promise<string> {
   const p = await profiliIm();
 
@@ -82,8 +84,9 @@ export async function krijoKerkesen(
   if (!/^[1-9]\d*$/.test(projektId)) return "fushe";
 
   const tekst = mesazhi.trim();
+  const adresa = vendtakimi.trim();
 
-  if (tekst.length < 3 || tekst.length > 500) {
+  if (tekst.length < 3 || tekst.length > 500 || adresa.length > 500) {
     return "fushe";
   }
 
@@ -101,8 +104,8 @@ export async function krijoKerkesen(
   }
 
   await sql`
-    INSERT INTO kerkesa_oferta (projekt_id, github_id, mesazhi)
-    VALUES (${projektId}, ${p.id}, ${tekst})
+    INSERT INTO kerkesa_oferta (projekt_id, github_id, mesazhi, vendtakimi)
+    VALUES (${projektId}, ${p.id}, ${tekst}, ${adresa})
   `;
 
   return "krijuar";
@@ -110,7 +113,8 @@ export async function krijoKerkesen(
 
 export async function ndryshoKerkesen(
   id: string,
-  mesazhi: string
+  mesazhi: string,
+  vendtakimi: string
 ): Promise<string> {
   const p = await profiliIm();
 
@@ -120,8 +124,9 @@ export async function ndryshoKerkesen(
   if (!/^[1-9]\d*$/.test(id)) return "fushe";
 
   const tekst = mesazhi.trim();
+  const adresa = vendtakimi.trim();
 
-  if (tekst.length < 3 || tekst.length > 500) {
+  if (tekst.length < 3 || tekst.length > 500 || adresa.length > 500) {
     return "fushe";
   }
 
@@ -129,7 +134,7 @@ export async function ndryshoKerkesen(
 
   const rows = await sql`
     UPDATE kerkesa_oferta
-    SET mesazhi = ${tekst}
+    SET mesazhi = ${tekst}, vendtakimi = ${adresa}
     WHERE id = ${id}
       AND github_id = ${p.id}
     RETURNING id

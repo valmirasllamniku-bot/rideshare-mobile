@@ -23,7 +23,7 @@ export default async function ProjektiDetajet({ params }: { params: Promise<{ id
         <p><strong>Për projektin</strong><br />{projekti.pershkrimi}</p>
         <Link className="project-cta" href={`/projekti/${projekti.id}/kerkesa`}>Kërko ofertë <span aria-hidden="true">→</span></Link>
       </section>
-      <Vendtakimi />
+      <Vendtakimi projektiId={projekti.id} />
       <Link className="project-back" href="/">← Kthehu te projektet</Link>
     </main>
   );

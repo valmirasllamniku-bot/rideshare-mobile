@@ -27,7 +27,7 @@ export default async function KerkesaPage({
       <section className="app-card">
         <p>Projekti: <strong>{projekti.emri}</strong></p>
         <p>Vende të lira: <strong>{projekti.vende}</strong></p>
-        <FormaKerkese action={krijoKerkeseAction} projektId={String(projekti.id)} />
+        <FormaKerkese action={krijoKerkeseAction} projektId={String(projekti.id)} vendtakimiKey={`ndertimtari-vendtakimi-${projekti.id}`} />
       </section>
     </main>
   );
