@@ -64,6 +64,17 @@ export function standardizoProjektin(projekti: Projekt): Projekt {
   return { ...projekti, emri, pershkrimi };
 }
 
+export async function gjejProjektet(): Promise<Projekt[]> {
+  const sql = getSql();
+  const rows = await sql`
+    SELECT id, emri, lokacioni, cmimi, vende, pershkrimi
+    FROM public.projektet
+    ORDER BY id
+  `;
+
+  return rows.map((row) => standardizoProjektin(row as Projekt));
+}
+
 export async function gjejProjektin(
   id: string
 ): Promise<Projekt | undefined> {
