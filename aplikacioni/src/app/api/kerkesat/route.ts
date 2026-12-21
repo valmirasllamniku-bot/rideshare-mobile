@@ -3,6 +3,7 @@ import { profiliIm } from "@/lib/lejet";
 import { getSql } from "@/lib/db";
 import { dergoNjoftimPush } from "@/lib/push";
 import { emriFormalProjektit } from "@/lib/udhetimet";
+import { kontrolloPranimin } from "@/lib/pranimi-policy.mjs";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -159,6 +160,31 @@ export async function POST(request: Request) {
       });
 
       return NextResponse.json({ success: true, kerkesa: refuzimi[0] });
+    }
+
+    const gjendja = await sql`
+      SELECT k.status, p.vende
+      FROM public.kerkesa_oferta k
+      JOIN public.projektet p ON p.id = k.projekt_id
+      WHERE k.id = ${id}
+      LIMIT 1
+    `;
+    const parakushtet = kontrolloPranimin({
+      roli: profili.roli,
+      status: String(gjendja[0]?.status ?? "mungon"),
+      ekipe: Number(gjendja[0]?.vende ?? 0),
+    });
+
+    if (!parakushtet.lejohet) {
+      const mesazhi = parakushtet.arsye === "pa_ekipe"
+        ? "Nuk ka ekipe të disponueshme për këtë projekt."
+        : parakushtet.arsye === "e_trajtuar"
+          ? "Kërkesa është trajtuar më parë."
+          : "Kërkesa nuk u gjet.";
+      return NextResponse.json(
+        { error: mesazhi },
+        { status: parakushtet.statusHttp }
+      );
     }
 
     // Një komandë SQL i mban kapacitetin, statusin dhe njoftimin në të
